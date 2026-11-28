@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --void: #000000;
+  --surface: #0a0a0a;
+  --surface-elevated: #121212;
+  --ink: #ffffff;
+  --ink-muted: #8a8a8a;
+  --ink-dim: #525252;
+  --molten-start: #ff3b00;
+  --molten-mid: #ff7a00;
+  --molten-glow: rgba(255, 85, 0, 0.45);
+  --hairline: rgba(255, 255, 255, 0.22);
+  --hairline-strong: rgba(255, 255, 255, 0.55);
+}
+
+@layer base {
+  html {
+    background-color: var(--void);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--void);
+    color: var(--ink);
+    overflow-x: clip;
+    margin: 0;
+  }
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Signature Glowing Molten-Orange Pill from Reference Video */
+.orange-pill {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: linear-gradient(
+    90deg,
+    #ff3d00 0%,
+    #ff7300 32%,
+    rgba(255, 115, 0, 0.22) 60%,
+    rgba(10, 10, 10, 0.72) 86%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  box-shadow:
+    inset 0 0 22px rgba(255, 120, 0, 0.32),
+    0 0 28px rgba(255, 72, 0, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.orange-pill-vertical {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: linear-gradient(
+    180deg,
+    #ff3d00 0%,
+    #ff7300 36%,
+    rgba(255, 115, 0, 0.18) 65%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  box-shadow:
+    inset 0 0 18px rgba(255, 120, 0, 0.35),
+    0 0 24px rgba(255, 72, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.orange-orb {
+  position: relative;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: radial-gradient(
+    circle at 72% 50%,
+    #ff7a00 0%,
+    #ff3d00 38%,
+    rgba(130, 32, 0, 0.55) 68%,
+    rgba(8, 8, 8, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 0 26px rgba(255, 120, 0, 0.45),
+    0 0 36px rgba(255, 68, 0, 0.28);
+}
+
+.orange-orb-right {
+  position: relative;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: radial-gradient(
+    circle at 28% 50%,
+    #ff7a00 0%,
+    #ff3d00 38%,
+    rgba(130, 32, 0, 0.55) 68%,
+    rgba(8, 8, 8, 0.95) 100%
+  );
+  box-shadow:
+    inset 0 0 26px rgba(255, 120, 0, 0.45),
+    0 0 36px rgba(255, 68, 0, 0.28);
+}
+
+/* Subtle 35mm Cinema Film Grain Overlay */
+.film-grain {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 3px 3px;
+  opacity: 0.35;
+}
+
+/* Ken Burns Cinema Motion for Video Frames */
+@keyframes cinemaPan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-cinema-pan {
+  animation: cinemaPan 14s ease-in-out infinite;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b2b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinema-pan,
+  .animate-slow-spin,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+  }
+}

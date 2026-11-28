@@ -1,0 +1,28 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+*.local
+
+# Raw source footage & scratch files in project root (only public/ media is deployed)
+/*.mp4
+/*.MP4
+/*.mov
+/*.MOV
+/*.zip
+/*.docx
+irattai_koolazhai/
+
+# Logs & Environment
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
